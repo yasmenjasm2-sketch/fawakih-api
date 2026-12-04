@@ -4,23 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>بوابة التسويق والدعم الفني | fawakihAI</title>
-    <!-- استدعاء خط تجوال للعربية -->
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <!-- أيقونات FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root {
-            --bg-dark: #090d16;
-            --card-bg: rgba(17, 24, 39, 0.85);
-            --card-border: rgba(255, 255, 255, 0.08);
+            --bg-dark: #070b14;
+            --card-bg: rgba(15, 23, 42, 0.88);
+            --card-border: rgba(255, 255, 255, 0.09);
             --primary: #10b981;
             --primary-hover: #059669;
             --accent: #3b82f6;
+            --gold: #f59e0b;
             --whatsapp: #25D366;
             --whatsapp-hover: #1ebe57;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
             --danger: #ef4444;
         }
 
@@ -35,8 +34,9 @@
         body {
             background-color: var(--bg-dark);
             background-image: 
-                radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
-                radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.12) 0%, transparent 45%);
+                radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 88% 82%, rgba(59, 130, 246, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.04) 0%, transparent 60%);
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
@@ -48,17 +48,16 @@
 
         .container {
             width: 100%;
-            max-width: 460px;
+            max-width: 470px;
             background: var(--card-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--card-border);
-            border-radius: 24px;
+            border-radius: 26px;
             padding: 32px 24px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
             position: relative;
             overflow: hidden;
-            transition: all 0.3s ease;
         }
 
         .container::before {
@@ -68,19 +67,19 @@
             left: 0;
             right: 0;
             height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--gold));
         }
 
         .brand-header {
             text-align: center;
-            margin-bottom: 28px;
+            margin-bottom: 26px;
         }
 
         .logo-badge {
             width: 68px;
             height: 68px;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2));
-            border: 1px solid rgba(16, 185, 129, 0.4);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(59, 130, 246, 0.22));
+            border: 1px solid rgba(16, 185, 129, 0.45);
             border-radius: 20px;
             display: flex;
             align-items: center;
@@ -88,13 +87,12 @@
             margin: 0 auto 14px;
             font-size: 30px;
             color: var(--primary);
-            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.15);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.18);
         }
 
         .brand-header h1 {
-            font-size: 24px;
+            font-size: 25px;
             font-weight: 800;
-            letter-spacing: 0.5px;
             background: linear-gradient(to left, #ffffff, #a7f3d0);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -108,7 +106,7 @@
 
         .view-section {
             display: none;
-            animation: fadeIn 0.4s ease forwards;
+            animation: fadeIn 0.35s ease forwards;
         }
 
         .view-section.active {
@@ -116,15 +114,14 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* زر تسجيل دخول قوقل */
         .google-btn {
             width: 100%;
             background: #ffffff;
-            color: #1f2937;
+            color: #0f172a;
             border: none;
             border-radius: 14px;
             padding: 14px 20px;
@@ -136,12 +133,12 @@
             gap: 12px;
             cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.12);
         }
 
         .google-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
         }
 
         .google-btn img {
@@ -149,7 +146,6 @@
             height: 22px;
         }
 
-        /* حقول الإدخال */
         .input-group {
             margin-bottom: 18px;
         }
@@ -164,8 +160,8 @@
 
         .input-box {
             width: 100%;
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(2, 6, 23, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 12px;
             padding: 14px 16px;
             color: #fff;
@@ -179,7 +175,6 @@
             border-color: var(--primary);
         }
 
-        /* الأزرار العامة */
         .btn-primary {
             width: 100%;
             background: linear-gradient(135deg, var(--primary), var(--primary-hover));
@@ -198,12 +193,6 @@
             box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
         }
 
-        .btn-primary:hover {
-            opacity: 0.95;
-            transform: translateY(-1px);
-        }
-
-        /* بطاقة معلومات الموظف */
         .profile-bar {
             display: flex;
             align-items: center;
@@ -211,8 +200,8 @@
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.08);
             padding: 12px 14px;
-            border-radius: 14px;
-            margin-bottom: 20px;
+            border-radius: 16px;
+            margin-bottom: 18px;
         }
 
         .profile-info {
@@ -222,8 +211,8 @@
         }
 
         .profile-info img {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             border: 2px solid var(--primary);
         }
@@ -250,47 +239,63 @@
             cursor: pointer;
         }
 
-        /* بطاقة الإحصائيات والرابط */
         .stats-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 20px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
         }
 
         .stat-card {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(2, 6, 23, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.07);
             border-radius: 16px;
-            padding: 14px;
+            padding: 12px 8px;
             text-align: center;
         }
 
         .stat-card .val {
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 800;
-            color: var(--primary);
             margin-bottom: 4px;
         }
 
         .stat-card .lbl {
-            font-size: 12px;
+            font-size: 11px;
             color: var(--text-muted);
+            line-height: 1.3;
+        }
+
+        .reward-banner {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.1));
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
+        .reward-banner strong {
+            color: var(--gold);
+            font-size: 14px;
         }
 
         .link-box {
             background: rgba(59, 130, 246, 0.08);
             border: 1px dashed rgba(59, 130, 246, 0.4);
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 14px;
-            margin-bottom: 22px;
+            margin-bottom: 18px;
         }
 
         .link-box p {
             font-size: 12px;
             color: #93c5fd;
             margin-bottom: 8px;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .link-row {
@@ -300,7 +305,7 @@
 
         .link-row input {
             flex: 1;
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(2, 6, 23, 0.6);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 10px;
             padding: 10px;
@@ -321,14 +326,13 @@
             cursor: pointer;
         }
 
-        /* قسم الدعم الفني والواتساب */
         .support-card {
-            background: linear-gradient(145deg, rgba(37, 211, 102, 0.12), rgba(16, 185, 129, 0.05));
-            border: 1px solid rgba(37, 211, 102, 0.3);
-            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(37, 211, 102, 0.13), rgba(16, 185, 129, 0.05));
+            border: 1px solid rgba(37, 211, 102, 0.32);
+            border-radius: 20px;
             padding: 20px;
             text-align: center;
-            margin-top: 10px;
+            margin-top: 8px;
         }
 
         .support-card h3 {
@@ -340,7 +344,7 @@
 
         .support-phone {
             display: inline-block;
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(2, 6, 23, 0.55);
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 15px;
@@ -348,13 +352,12 @@
             color: var(--whatsapp);
             direction: ltr;
             margin: 8px 0 14px;
-            letter-spacing: 0.5px;
         }
 
         .whatsapp-btn {
             width: 100%;
             background: var(--whatsapp);
-            color: #062812;
+            color: #052e16;
             border: none;
             border-radius: 14px;
             padding: 14px;
@@ -367,7 +370,7 @@
             cursor: pointer;
             text-decoration: none;
             transition: 0.2s;
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.28);
         }
 
         .whatsapp-btn:hover {
@@ -375,13 +378,12 @@
             transform: translateY(-2px);
         }
 
-        /* قائمة الزوار في لوحة الموظف */
         .logs-section {
-            margin-top: 22px;
+            margin-top: 20px;
         }
 
         .logs-section h4 {
-            font-size: 14px;
+            font-size: 13px;
             color: var(--text-muted);
             margin-bottom: 10px;
             display: flex;
@@ -390,7 +392,7 @@
         }
 
         .logs-list {
-            max-height: 160px;
+            max-height: 165px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -401,11 +403,29 @@
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.06);
             padding: 10px 12px;
-            border-radius: 10px;
+            border-radius: 12px;
             font-size: 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+        }
+
+        .badge-sub {
+            background: rgba(245, 158, 11, 0.18);
+            color: var(--gold);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .badge-visit {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--primary);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
         }
 
         .toast {
@@ -430,7 +450,7 @@
 
         .loader {
             text-align: center;
-            padding: 30px 0;
+            padding: 28px 0;
             color: var(--primary);
         }
     </style>
@@ -438,7 +458,6 @@
 <body>
 
     <div class="container">
-        <!-- ترويسة المنصة -->
         <div class="brand-header">
             <div class="logo-badge">
                 <i class="fas fa-robot"></i>
@@ -452,17 +471,14 @@
             <div class="loader">
                 <i class="fas fa-circle-notch fa-spin fa-2x"></i>
                 <p style="margin-top: 12px; font-size: 14px; color: var(--text-muted);">جاري التحقق من الجلسة والبيانات...</p>
+                <button onclick="showView('view-login')" style="margin-top: 16px; background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.15); padding: 8px 16px; border-radius: 10px; font-size: 12px; cursor: pointer;">
+                    الانتقال لشاشة تسجيل الدخول
+                </button>
             </div>
         </div>
 
-        <!-- 1. واجهة العميل (تظهر تلقائياً عند الدخول من رابط تيك توك / رابط المروج بدون الحاجة لتسجيل قوقل) -->
+        <!-- 1. واجهة العميل (خالية من نصوص الموظف والرقم الترويجي) -->
         <div id="view-customer" class="view-section">
-            <div style="text-align: center; margin-bottom: 18px;">
-                <span style="background: rgba(16,185,129,0.15); color: var(--primary); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 700;">
-                    <i class="fas fa-check-circle"></i> تم تفعيل كود المروج الترويجي: <strong id="cust-promo-badge">---</strong>
-                </span>
-            </div>
-
             <div class="support-card">
                 <h3>الدعم الفني للاشتراك في fawakihAI</h3>
                 <p style="font-size: 13px; color: var(--text-muted);">اضغط أدناه للتواصل المباشر عبر واتساب وتفعيل اشتراكك فوراً</p>
@@ -472,19 +488,13 @@
                     <span>تواصل مع الدعم الفني واتساب</span>
                 </button>
             </div>
-
-            <div style="text-align: center; margin-top: 20px;">
-                <button onclick="switchToEmployeeMode()" style="background: none; border: none; color: var(--text-muted); font-size: 12px; text-decoration: underline; cursor: pointer;">
-                    هل أنت موظف تسويق؟ اضغط هنا للدخول للوحة الموظف
-                </button>
-            </div>
         </div>
 
         <!-- 2. شاشة تسجيل دخول الموظف عبر قوقل -->
         <div id="view-login" class="view-section">
             <div style="background: rgba(255,255,255,0.03); border-radius: 16px; padding: 18px; margin-bottom: 20px; text-align: center;">
-                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">
-                    هذه البوابة مخصصة لموظفي التسويق والمروجين لإنشاء روابط التتبع الخاصة وحساب العملاء القادمين من تيك توك.
+                <p style="font-size: 14px; color: var(--text-muted); line-height: 1.65;">
+                    تسجيل دخول خاص بموظفي التسويق لإنشاء رابط التتبع ومتابعة العملاء المشتركين والعمولات ($5 لكل مشتركين).
                 </p>
             </div>
 
@@ -520,7 +530,7 @@
                 <label for="marketing-code-input">أدخل رقمك التسويقي الخاص (مثال: 87):</label>
                 <input type="text" id="marketing-code-input" class="input-box" placeholder="مثال: 87" autocomplete="off">
                 <p style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">
-                    <i class="fas fa-info-circle"></i> سيتم حفظ هذا الرقم في ذاكرة المتصفح وربطه بمعرّفك الخاص في قاعدة البيانات ولوحة التحكم.
+                    <i class="fas fa-info-circle"></i> يُحفظ الرقم في المتصفح وقاعدة البيانات ويُحسب كل عميل بجهاز ثابت مرة واحدة فقط.
                 </p>
             </div>
 
@@ -530,7 +540,7 @@
             </button>
         </div>
 
-        <!-- 4. لوحة الموظف الرئيسية بعد تسجيل الدخول وحفظ الرقم التسويقي -->
+        <!-- 4. لوحة الموظف الرئيسية -->
         <div id="view-dashboard" class="view-section">
             <div class="profile-bar">
                 <div class="profile-info">
@@ -545,12 +555,26 @@
 
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="val" id="dash-promo-code">87</div>
-                    <div class="lbl">رقمك الترويجي المحفوظ</div>
+                    <div class="val" id="dash-promo-code" style="color: var(--accent);">87</div>
+                    <div class="lbl">رقمك الترويجي</div>
                 </div>
                 <div class="stat-card">
-                    <div class="val" id="dash-leads-count">0</div>
-                    <div class="lbl">إجمالي العملاء عبر رابطك</div>
+                    <div class="val" id="dash-unique-visitors" style="color: var(--primary);">0</div>
+                    <div class="lbl">زوار ثابتون (أجهزة)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="val" id="dash-subscribed-count" style="color: var(--gold);">0</div>
+                    <div class="lbl">عملاء مشتركين</div>
+                </div>
+            </div>
+
+            <div class="reward-banner">
+                <div>
+                    <i class="fas fa-coins" style="color: var(--gold);"></i>
+                    <span>نظام العمولة: <strong>كل 2 مشترك = 5$</strong></span>
+                </div>
+                <div>
+                    <span>أرباحك: <strong id="dash-earnings-usd">$0</strong></span>
                 </div>
             </div>
 
@@ -562,7 +586,6 @@
                 </div>
             </div>
 
-            <!-- قسم الدعم الفني الظاهر في واجهة الموظف -->
             <div class="support-card">
                 <h3>الدعم الفني للاشتراك في fawakihAI</h3>
                 <div class="support-phone">+90524678123</div>
@@ -572,15 +595,14 @@
                 </a>
             </div>
 
-            <!-- سجل العملاء القادمين عبر رابط الموظف -->
             <div class="logs-section">
                 <h4>
-                    <span><i class="fas fa-users"></i> آخر العملاء عبر رابطك</span>
+                    <span><i class="fas fa-list-check"></i> سجل العملاء والاشتراكات</span>
                     <span style="font-size: 11px; color: var(--primary);">تحديث مباشر</span>
                 </h4>
                 <div class="logs-list" id="dash-leads-list">
                     <div class="log-item" style="justify-content: center; color: var(--text-muted);">
-                        لا يوجد زوار مسجلين حتى الآن
+                        لا يوجد سجلات حتى الآن
                     </div>
                 </div>
             </div>
@@ -589,15 +611,11 @@
 
     <div id="toast" class="toast">تم النسخ بنجاح!</div>
 
-    <!-- استدعاء مكتبات Firebase الرسمية -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
     <script>
-        // =========================================================================
-        // 1. إعدادات قاعدة البيانات المضافة من ملف المشروع الخاص بك
-        // =========================================================================
         const firebaseConfig = {
             apiKey: "AIzaSyAo4IaLd5SfVYHAAp_noJD7ZXBbhdVx9-0",
             authDomain: "fawakihyallalive.firebaseapp.com",
@@ -608,27 +626,26 @@
             appId: "1:917478913649:android:fee5d42aca81c8a2e3cdd0"
         };
 
-        // تهيئة Firebase
         if (!firebase.apps.length) {
             firebase.initializeApp(firebaseConfig);
         }
         const auth = firebase.auth();
         const db = firebase.database();
 
-        // الثوابت
         const SUPPORT_PHONE = "90524678123";
         const STORAGE_KEY_CODE = "fawakih_emp_marketing_code";
         const STORAGE_KEY_EMP_ID = "fawakih_emp_unique_id";
-        const SESSION_TRACKED_FLAG = "fawakih_visit_logged_";
+        const STORAGE_KEY_VISITOR_ID = "fawakih_fixed_visitor_device_id";
 
         let currentUser = null;
-        let currentEmployeeData = null;
         let activePromoParam = null;
+        let authTimeoutId = null;
 
-        // =========================================================================
-        // 2. دوال مساعدة للواجهة والإشعارات
-        // =========================================================================
         function showView(viewId) {
+            if (authTimeoutId) {
+                clearTimeout(authTimeoutId);
+                authTimeoutId = null;
+            }
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
             document.getElementById(viewId).classList.add('active');
         }
@@ -641,8 +658,14 @@
             setTimeout(() => toast.classList.remove('show'), 3000);
         }
 
+        function withTimeout(promise, ms = 3500) {
+            return Promise.race([
+                promise,
+                new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), ms))
+            ]);
+        }
+
         function generateEmployeeShortId(uid) {
-            // توليد ID قصير ثابت ومميز للموظف يظهر في لوحة التحكم وفي شاشة المروج
             let hash = 0;
             for (let i = 0; i < uid.length; i++) {
                 hash = ((hash << 5) - hash) + uid.charCodeAt(i);
@@ -651,31 +674,44 @@
             return "EMP-" + Math.abs(hash).toString(36).toUpperCase().substring(0, 6);
         }
 
-        // =========================================================================
-        // 3. منطق تتبع زوار التيك توك في الخلفية وإرساله للوحة التحكم
-        // =========================================================================
+        // بصمة ثابتة للجهاز/المتصفح بحيث يُحسب الشخص مرة واحدة فقط (1 وليس 2)
+        function getOrCreateFixedVisitorId() {
+            let vid = localStorage.getItem(STORAGE_KEY_VISITOR_ID);
+            if (!vid) {
+                const rawFingerprint = [
+                    navigator.userAgent || "",
+                    navigator.language || "",
+                    screen.width + "x" + screen.height,
+                    Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+                    Math.random().toString(36).substring(2, 10)
+                ].join("|");
+
+                let hash = 2166136261;
+                for (let i = 0; i < rawFingerprint.length; i++) {
+                    hash ^= rawFingerprint.charCodeAt(i);
+                    hash = Math.imul(hash, 16777619);
+                }
+                vid = "DEV-" + (hash >>> 0).toString(36).toUpperCase();
+                localStorage.setItem(STORAGE_KEY_VISITOR_ID, vid);
+            }
+            return vid;
+        }
+
         function getUrlPromoParameter() {
             const urlParams = new URLSearchParams(window.location.search);
             return urlParams.get('ref') || urlParams.get('promo') || urlParams.get('code') || urlParams.get('id');
         }
 
-        async function trackIncomingVisitor(promoCode, actionType = "دخول_من_الرابط") {
-            if (!promoCode) return;
-
-            const cleanCode = promoCode.trim();
-            const sessionKey = SESSION_TRACKED_FLAG + cleanCode + "_" + actionType;
-
-            // منع تكرار تسجيل نفس الزيارة لنفس الجلسة عند تحديث الصفحة
-            if (sessionStorage.getItem(sessionKey)) return;
-            sessionStorage.setItem(sessionKey, "true");
+        async function resolveEmployeeByPromo(cleanCode) {
+            let employeeUid = "غير_مربوط";
+            let employeeId = "غير_معروف";
+            let employeeName = "مروج غير مسجل";
 
             try {
-                // البحث عن الموظف صاحب هذا الرقم الترويجي في قاعدة البيانات
-                const empSnap = await db.ref('marketing_employees').orderByChild('promoCode').equalTo(cleanCode).once('value');
-                let employeeUid = "غير_مربوط";
-                let employeeId = "غير_معروف";
-                let employeeName = "مروج غير مسجل";
-
+                const empSnap = await withTimeout(
+                    db.ref('marketing_employees').orderByChild('promoCode').equalTo(cleanCode).once('value'),
+                    3500
+                );
                 if (empSnap.exists()) {
                     empSnap.forEach(child => {
                         employeeUid = child.key;
@@ -684,8 +720,40 @@
                         employeeName = val.name || val.email || "موظف تسويق";
                     });
                 }
+            } catch (e) {
+                console.warn("Lookup fallback:", e.message);
+            }
 
-                // تجهيز سجل الزيارة لإرساله إلى لوحة التحكم
+            return { employeeUid, employeeId, employeeName };
+        }
+
+        // تسجيل دخول العميل مرة واحدة ثابتة فقط لكل جهاز ولكل كود ترويجي
+        async function trackUniqueVisitorOnce(promoCode) {
+            if (!promoCode) return;
+
+            const cleanCode = promoCode.trim();
+            const visitorDeviceId = getOrCreateFixedVisitorId();
+            const uniqueRecordKey = `${cleanCode}__${visitorDeviceId}`;
+
+            // منع أي تكرار محلي على نفس الجهاز
+            if (localStorage.getItem("fawakih_counted_" + uniqueRecordKey)) {
+                return;
+            }
+
+            try {
+                // التحقق في قاعدة البيانات إذا كان هذا الجهاز مسجلاً مسبقاً لهذا الكود
+                const existingSnap = await withTimeout(
+                    db.ref(`unique_visitor_devices/${uniqueRecordKey}`).once('value'),
+                    3500
+                );
+
+                if (existingSnap.exists()) {
+                    localStorage.setItem("fawakih_counted_" + uniqueRecordKey, "1");
+                    return;
+                }
+
+                const { employeeUid, employeeId, employeeName } = await resolveEmployeeByPromo(cleanCode);
+
                 const now = new Date();
                 const timestamp = now.getTime();
                 const formattedDate = now.toLocaleString('ar-EG', {
@@ -694,62 +762,66 @@
                 });
 
                 const leadPayload = {
+                    leadId: uniqueRecordKey,
+                    visitorDeviceId: visitorDeviceId,
                     promoCode: cleanCode,
                     employeeUid: employeeUid,
                     employeeId: employeeId,
                     employeeName: employeeName,
-                    source: document.referrer && document.referrer.includes('tiktok') ? 'TikTok' : (document.referrer || 'TikTok / Direct Link'),
-                    action: actionType, // "دخول_من_الرابط" أو "تواصل_واتساب_الدعم"
-                    status: actionType === "تواصل_واتساب_الدعم" ? "تواصل مع الدعم الفني" : "زيارة صفحة الدعم",
-                    deviceInfo: navigator.userAgent.substring(0, 100),
+                    source: document.referrer && document.referrer.includes('tiktok') ? 'TikTok' : (document.referrer || 'TikTok Link'),
+                    isSubscribed: false,
+                    status: "دخول ثابت (بانتظار الاشتراك)",
                     timestamp: timestamp,
                     dateStr: formattedDate
                 };
 
-                // 1) الإرسال إلى عقدة لوحة التحكم الرئيسية (admin_marketing_leads)
-                const newLeadRef = db.ref('admin_marketing_leads').push();
-                await newLeadRef.set(leadPayload);
+                // حفظ الجهاز كمسجل ثابت (1 فقط)
+                await db.ref(`unique_visitor_devices/${uniqueRecordKey}`).set({
+                    promoCode: cleanCode,
+                    visitorDeviceId: visitorDeviceId,
+                    employeeUid: employeeUid,
+                    firstSeenAt: timestamp
+                });
 
-                // 2) إذا كان الموظف مسجلاً، نحدّث عداد عملائه ونضيف السجل لملفه
+                // حفظ السجل الموحد في لوحة التحكم وفي سجل الموظف بنفس المفتاح uniqueRecordKey
+                await db.ref(`admin_marketing_leads/${uniqueRecordKey}`).set(leadPayload);
+
                 if (employeeUid !== "غير_مربوط") {
-                    await db.ref(`marketing_employees/${employeeUid}/leads/${newLeadRef.key}`).set(leadPayload);
-                    await db.ref(`marketing_employees/${employeeUid}/totalLeads`).transaction(curr => (curr || 0) + 1);
+                    await db.ref(`marketing_employees/${employeeUid}/leads/${uniqueRecordKey}`).set(leadPayload);
                 }
 
+                localStorage.setItem("fawakih_counted_" + uniqueRecordKey, "1");
             } catch (err) {
-                console.error("Error logging visitor to dashboard:", err);
+                console.error("Error tracking unique visitor:", err);
             }
         }
 
         function handleCustomerWhatsAppClick() {
             const promo = activePromoParam || "مباشر";
-            // إرسال إشعار فوري للوحة التحكم بأن العميل ضغط على زر التواصل مع الدعم الفني
-            trackIncomingVisitor(promo, "تواصل_واتساب_الدعم");
-
-            const message = encodeURIComponent(`مرحباً دعم fawakihAI، أرغب بالاشتراك.\nكود المروج التسويقي: ${promo}`);
+            const visitorDeviceId = getOrCreateFixedVisitorId();
+            const message = encodeURIComponent(
+                `مرحباً دعم fawakihAI، أرغب بالاشتراك.\nكود المروج: ${promo}\nمعرّف العميل: ${cleanCodeOrId(promo, visitorDeviceId)}`
+            );
             window.open(`https://wa.me/${SUPPORT_PHONE}?text=${message}`, '_blank');
         }
 
-        function switchToEmployeeMode() {
-            // إزالة بارامتر الترويج من الرابط مؤقتاً لعرض شاشة دخول الموظف
-            const cleanUrl = window.location.origin + window.location.pathname;
-            window.history.replaceState({}, document.title, cleanUrl);
-            activePromoParam = null;
-            checkAuthState();
+        function cleanCodeOrId(promo, vid) {
+            return `${promo}__${vid}`;
         }
 
-        // =========================================================================
-        // 4. مصادقة الموظف عبر Google وإدارة الرقم التسويقي
-        // =========================================================================
         function loginWithGoogle() {
             const provider = new firebase.auth.GoogleAuthProvider();
             auth.signInWithPopup(provider)
-                .then((result) => {
-                    showToast("تم تسجيل الدخول بنجاح!");
-                })
+                .then(() => showToast("تم تسجيل الدخول بنجاح!"))
                 .catch((error) => {
                     console.error(error);
-                    showToast("فشل تسجيل الدخول: " + error.message, true);
+                    if (error.code === 'auth/unauthorized-domain') {
+                        showToast("أضف رابط GitHub في Authorized Domains داخل Firebase", true);
+                    } else if (error.code === 'auth/operation-not-allowed') {
+                        showToast("فعّل تسجيل الدخول بـ Google من لوحة Firebase", true);
+                    } else {
+                        showToast("فشل تسجيل الدخول: " + error.message, true);
+                    }
                 });
         }
 
@@ -774,9 +846,15 @@
                 return;
             }
 
+            const empId = generateEmployeeShortId(currentUser.uid);
+            localStorage.setItem(STORAGE_KEY_CODE, code);
+            localStorage.setItem(STORAGE_KEY_EMP_ID, empId);
+
             try {
-                // التحقق مما إذا كان الرقم التسويقي مستخدماً من قبل موظف آخر
-                const checkSnap = await db.ref('marketing_employees').orderByChild('promoCode').equalTo(code).once('value');
+                const checkSnap = await withTimeout(
+                    db.ref('marketing_employees').orderByChild('promoCode').equalTo(code).once('value'),
+                    3500
+                );
                 let takenByOther = false;
                 checkSnap.forEach(child => {
                     if (child.key !== currentUser.uid) {
@@ -789,13 +867,6 @@
                     return;
                 }
 
-                const empId = generateEmployeeShortId(currentUser.uid);
-
-                // حفظ الرقم في ذاكرة المتصفح (LocalStorage)
-                localStorage.setItem(STORAGE_KEY_CODE, code);
-                localStorage.setItem(STORAGE_KEY_EMP_ID, empId);
-
-                // حفظ بيانات الموظف والـ ID الخاص به في قاعدة البيانات لتظهر في لوحة التحكم
                 const empRecord = {
                     uid: currentUser.uid,
                     employeeId: empId,
@@ -806,15 +877,14 @@
                     updatedAt: firebase.database.ServerValue.TIMESTAMP
                 };
 
-                await db.ref(`marketing_employees/${currentUser.uid}`).update(empRecord);
-                
+                await withTimeout(db.ref(`marketing_employees/${currentUser.uid}`).update(empRecord), 3500);
                 showToast("تم حفظ رقمك التسويقي بنجاح!");
-                loadEmployeeDashboard(currentUser, code, empId);
-
             } catch (error) {
-                console.error(error);
-                showToast("حدث خطأ أثناء الحفظ في قاعدة البيانات", true);
+                console.warn("DB save fallback:", error);
+                showToast("تم الحفظ محلياً، تحقق من صلاحيات قاعدة البيانات");
             }
+
+            loadEmployeeDashboard(currentUser, code, empId);
         }
 
         function loadEmployeeDashboard(user, promoCode, empId) {
@@ -823,22 +893,30 @@
             document.getElementById('dash-emp-id').textContent = `ID: ${empId}`;
             document.getElementById('dash-promo-code').textContent = promoCode;
 
-            // بناء الرابط الترويجي الخاص بالموظف لوضعه في تيك توك
             const baseUrl = window.location.origin + window.location.pathname;
             const fullPromoUrl = `${baseUrl}?ref=${encodeURIComponent(promoCode)}`;
             document.getElementById('dash-promo-link').value = fullPromoUrl;
 
-            // تحديث رابط الواتساب في شاشة الموظف ليتضمن رقمه الترويجي
             const waMsg = encodeURIComponent(`مرحباً دعم fawakihAI، تواصل من طرف الموظف رقم (${promoCode}) - ID: ${empId}`);
             document.getElementById('dash-whatsapp-link').href = `https://wa.me/${SUPPORT_PHONE}?text=${waMsg}`;
 
-            // الاستماع المباشر لعدد العملاء وسجلهم من قاعدة البيانات
-            db.ref(`marketing_employees/${user.uid}`).on('value', (snapshot) => {
-                const data = snapshot.val() || {};
-                const leadsObj = data.leads || {};
+            db.ref(`marketing_employees/${user.uid}/leads`).on('value', (snapshot) => {
+                const leadsObj = snapshot.val() || {};
                 const leadsArray = Object.values(leadsObj).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
-                document.getElementById('dash-leads-count').textContent = leadsArray.length;
+                // عدد الزوار الثابتين (1 لكل جهاز فريد)
+                const uniqueVisitorsCount = leadsArray.length;
+
+                // عدد العملاء الذين تم تأكيد اشتراكهم من الملف الإداري
+                const subscribedArray = leadsArray.filter(item => item.isSubscribed === true || item.status === "مشترك مؤكد");
+                const subscribedCount = subscribedArray.length;
+
+                // كل عميلين يشتركان = 5$
+                const earnedUsd = Math.floor(subscribedCount / 2) * 5;
+
+                document.getElementById('dash-unique-visitors').textContent = uniqueVisitorsCount;
+                document.getElementById('dash-subscribed-count').textContent = subscribedCount;
+                document.getElementById('dash-earnings-usd').textContent = `$${earnedUsd}`;
 
                 const listContainer = document.getElementById('dash-leads-list');
                 if (leadsArray.length === 0) {
@@ -847,18 +925,23 @@
                             لا يوجد عملاء مسجلين عبر رابطك حتى الآن
                         </div>`;
                 } else {
-                    listContainer.innerHTML = leadsArray.slice(0, 15).map(item => `
-                        <div class="log-item">
-                            <div>
-                                <strong style="color: #fff;">${item.status || 'زيارة عميل'}</strong>
-                                <div style="font-size: 11px; color: var(--text-muted);">${item.dateStr || ''}</div>
+                    listContainer.innerHTML = leadsArray.slice(0, 20).map(item => {
+                        const isSub = item.isSubscribed === true || item.status === "مشترك مؤكد";
+                        return `
+                            <div class="log-item">
+                                <div>
+                                    <strong style="color: #fff;">${isSub ? 'مشترك مؤكد ✓' : 'زائر ثابت (لم يشترك بعد)'}</strong>
+                                    <div style="font-size: 11px; color: var(--text-muted);">${item.dateStr || ''} • ${item.visitorDeviceId || ''}</div>
+                                </div>
+                                <span class="${isSub ? 'badge-sub' : 'badge-visit'}">
+                                    ${isSub ? 'محسوب بالاشتراك' : 'زيارة 1'}
+                                </span>
                             </div>
-                            <span style="background: rgba(16,185,129,0.15); color: var(--primary); padding: 3px 8px; border-radius: 6px; font-size: 11px;">
-                                كود #${item.promoCode}
-                            </span>
-                        </div>
-                    `).join('');
+                        `;
+                    }).join('');
                 }
+            }, (err) => {
+                console.warn("Realtime listener error:", err.message);
             });
 
             showView('view-dashboard');
@@ -869,51 +952,53 @@
             linkInput.select();
             linkInput.setSelectionRange(0, 99999);
             navigator.clipboard.writeText(linkInput.value).then(() => {
-                showToast("تم نسخ رابطك الترويجي! ضعه في تيك توك الآن");
+                showToast("تم نسخ رابطك الترويجي!");
             }).catch(() => {
                 document.execCommand("copy");
                 showToast("تم نسخ الرابط!");
             });
         }
 
-        // =========================================================================
-        // 5. نقطة الانطلاق عند فتح الصفحة
-        // =========================================================================
         function checkAuthState() {
+            authTimeoutId = setTimeout(() => {
+                if (!currentUser) {
+                    showView('view-login');
+                }
+            }, 3500);
+
             auth.onAuthStateChanged(async (user) => {
                 currentUser = user;
 
                 if (!user) {
-                    // الموظف غير مسجل الدخول -> عرض شاشة تسجيل الدخول عبر قوقل
                     showView('view-login');
                     return;
                 }
 
-                // الموظف مسجل الدخول عبر قوقل -> التحقق من رقمه التسويقي في المتصفح أو قاعدة البيانات
                 const empId = generateEmployeeShortId(user.uid);
                 let savedCode = localStorage.getItem(STORAGE_KEY_CODE);
 
-                // جلب البيانات من قاعدة البيانات للتأكد والمزامنة
-                const snap = await db.ref(`marketing_employees/${user.uid}`).once('value');
-                if (snap.exists() && snap.val().promoCode) {
-                    savedCode = snap.val().promoCode;
-                    localStorage.setItem(STORAGE_KEY_CODE, savedCode);
-                    localStorage.setItem(STORAGE_KEY_EMP_ID, empId);
-                } else {
-                    // التأكد من إنشاء سجل مبدئي بالـ ID الخاص بالموظف في قاعدة البيانات
-                    await db.ref(`marketing_employees/${user.uid}`).update({
-                        uid: user.uid,
-                        employeeId: empId,
-                        name: user.displayName || "موظف تسويق",
-                        email: user.email || "",
-                        photoURL: user.photoURL || ""
-                    });
+                try {
+                    const snap = await withTimeout(db.ref(`marketing_employees/${user.uid}`).once('value'), 3000);
+                    if (snap.exists() && snap.val().promoCode) {
+                        savedCode = snap.val().promoCode;
+                        localStorage.setItem(STORAGE_KEY_CODE, savedCode);
+                        localStorage.setItem(STORAGE_KEY_EMP_ID, empId);
+                    } else {
+                        await withTimeout(db.ref(`marketing_employees/${user.uid}`).update({
+                            uid: user.uid,
+                            employeeId: empId,
+                            name: user.displayName || "موظف تسويق",
+                            email: user.email || "",
+                            photoURL: user.photoURL || ""
+                        }), 3000);
+                    }
+                } catch (err) {
+                    console.warn("Auth DB sync skipped:", err.message);
                 }
 
                 if (savedCode) {
                     loadEmployeeDashboard(user, savedCode, empId);
                 } else {
-                    // أول دخول للموظف ولم يحدد رقمه التسويقي بعد
                     document.getElementById('setup-user-img').src = user.photoURL || 'https://ui-avatars.com/api/?name=EMP&background=10b981&color=fff';
                     document.getElementById('setup-user-name').textContent = user.displayName || user.email;
                     document.getElementById('setup-user-uid').textContent = `ID: ${empId}`;
@@ -926,15 +1011,10 @@
             activePromoParam = getUrlPromoParameter();
 
             if (activePromoParam) {
-                // الزائر دخل من رابط تيك توك / رابط ترويجي لموظف
-                document.getElementById('cust-promo-badge').textContent = activePromoParam;
                 document.getElementById('header-subtitle').textContent = "الدعم الفني الرسمي للاشتراك";
                 showView('view-customer');
-
-                // تسجيل الدخول في الخلفية وإرسال الإشعار إلى لوحة التحكم فوراً
-                trackIncomingVisitor(activePromoParam, "دخول_من_الرابط");
+                trackUniqueVisitorOnce(activePromoParam);
             } else {
-                // دخول مباشر للموظف
                 checkAuthState();
             }
         });
