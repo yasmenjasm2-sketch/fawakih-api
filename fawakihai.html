@@ -304,7 +304,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
-  getDatabase, ref, set, update, onValue, runTransaction
+  getDatabase, ref, set, push, update, onValue, runTransaction
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import {
   getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
@@ -393,20 +393,25 @@ async function initClientReferralScreen() {
 
   const safeCode = sanitizeKey(clientPromoCode);
   const mId = buildMarketerId(safeCode);
-  const sessionKey = `fawakihAI_counted_visit_${safeCode}`;
+  const visitId = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
-  if (!sessionStorage.getItem(sessionKey)) {
-    sessionStorage.setItem(sessionKey, "1");
-    try {
-      await runTransaction(ref(db, `marketers/${safeCode}/clientsCount`), (curr) => (curr || 0) + 1);
-      await update(ref(db, `marketers/${safeCode}`), {
-        promoCode: clientPromoCode,
-        marketerId: mId,
-        lastVisitAt: Date.now()
-      });
-    } catch (e) {
-      console.error(e);
-    }
+  try {
+    await update(ref(db, `marketers/${safeCode}`), {
+      promoCode: clientPromoCode,
+      marketerId: mId,
+      lastVisitAt: Date.now(),
+      updatedAt: Date.now()
+    });
+    await set(ref(db, `marketers/${safeCode}/visits/${visitId}`), {
+      visitId,
+      promoCode: clientPromoCode,
+      marketerId: mId,
+      enteredAt: Date.now(),
+      platform: navigator.platform || "mobile"
+    });
+    await runTransaction(ref(db, `marketers/${safeCode}/clientsCount`), (curr) => (curr || 0) + 1);
+  } catch (e) {
+    console.error("Error recording referral visit:", e);
   }
 
   $("#btn-client-whatsapp").addEventListener("click", () => {
@@ -550,7 +555,8 @@ function subscribeToMarketer(code) {
 
   unsubMarketer = onValue(ref(db, `marketers/${safeCode}`), (snap) => {
     const data = snap.val() || {};
-    const visits = data.clientsCount || 0;
+    const visitsListCount = data.visits ? Object.keys(data.visits).length : 0;
+    const visits = Math.max(data.clientsCount || 0, visitsListCount);
     const subs = data.subscribersCount || 0;
 
     $("#emp-visits-count").textContent = visits;
@@ -558,8 +564,10 @@ function subscribeToMarketer(code) {
 
     if (subs > 0) {
       $("#emp-last-sub-status").textContent = `تم اشتراك (${subs}) عميل عبر ترويجك (تأكيد الإدارة)`;
+    } else if (visits > 0) {
+      $("#emp-last-sub-status").textContent = `دخل (${visits}) شخص عبر رابطك — بانتظار تأكيد الاشتراك من الإدارة`;
     } else {
-      $("#emp-last-sub-status").textContent = "لم يتم تأكيد اشتراك من الإدارة بعد";
+      $("#emp-last-sub-status").textContent = "لم يتم تسجيل اشتراك بعد";
     }
 
     const alertInfo = data.lastSubscriptionAlert;
