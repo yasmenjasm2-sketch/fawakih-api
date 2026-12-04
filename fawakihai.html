@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>fawakihAI — بوابة الموظف والدعم الفني</title>
+<title>fawakihAI — بوابة الموظف والاشتراك</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -46,7 +46,7 @@
     50% { transform: translate(80px, -60px) scale(1.1); }
   }
 
-  .container { max-width: 980px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
   .hidden { display: none !important; }
 
   header {
@@ -64,18 +64,33 @@
     box-shadow: 0 6px 20px rgba(255,122,24,.35);
   }
   .logo small { color: #94a3b8; font-weight: 500; font-size: .75rem; display: block; }
-  .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn-link {
-    padding: 9px 16px; border-radius: 10px;
-    background: rgba(255,255,255,.06);
-    border: 1px solid rgba(255,255,255,.12);
-    color: #e2e8f0; text-decoration: none;
-    font-size: .88rem; font-weight: 700;
-    transition: .2s; cursor: pointer; font-family: inherit;
-  }
-  .btn-link:hover { background: rgba(255,255,255,.12); border-color: rgba(255,122,24,.45); }
 
-  main { padding: 32px 0 70px; display: grid; gap: 22px; }
+  main { padding: 34px 0 70px; display: grid; gap: 22px; }
+
+  /* شاشة العميل عند الدخول عبر الرابط المنشأ */
+  .client-screen {
+    background: linear-gradient(135deg, rgba(16,185,129,.15), rgba(255,122,24,.13));
+    border: 1px solid rgba(16,185,129,.35);
+    border-radius: 24px; padding: 36px 26px;
+    text-align: center;
+    display: grid; gap: 16px; justify-items: center;
+  }
+  .client-screen h1 { font-size: 1.55rem; font-weight: 900; color: #fff; }
+  .client-screen p { color: #cbd5e1; max-width: 540px; font-size: .98rem; }
+  .wa-number-pill {
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.16);
+    color: #6ee7b7; font-weight: 800; font-size: 1.05rem;
+  }
+  .btn-wa-sub {
+    background: linear-gradient(135deg, #22c55e, #15803d);
+    color: #fff; border: none; border-radius: 14px;
+    padding: 15px 28px; font-family: inherit; font-weight: 900; font-size: 1.02rem;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 10px;
+    box-shadow: 0 12px 28px rgba(34,197,94,.35);
+    transition: .2s;
+  }
+  .btn-wa-sub:hover { transform: translateY(-2px); filter: brightness(1.06); }
 
   .card {
     background: rgba(255,255,255,.04);
@@ -86,34 +101,6 @@
   .card-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
   .card-sub { color: #94a3b8; font-size: .9rem; margin-bottom: 18px; }
 
-  /* بطاقة الدعم الفني */
-  .support-box {
-    background: linear-gradient(135deg, rgba(16,185,129,.14), rgba(255,122,24,.12));
-    border: 1px solid rgba(16,185,129,.35);
-    border-radius: 20px; padding: 24px;
-    display: flex; justify-content: space-between; align-items: center;
-    gap: 16px; flex-wrap: wrap;
-  }
-  .support-text h2 { font-size: 1.18rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
-  .support-text p { color: #cbd5e1; font-size: .92rem; }
-  .support-phone {
-    display: inline-block; margin-top: 8px;
-    padding: 4px 12px; border-radius: 999px;
-    background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.14);
-    color: #6ee7b7; font-weight: 800; font-size: .95rem;
-  }
-  .btn-wa-main {
-    background: linear-gradient(135deg, #22c55e, #15803d);
-    color: #fff; border: none; border-radius: 14px;
-    padding: 14px 22px; font-family: inherit; font-weight: 800; font-size: .98rem;
-    cursor: pointer; text-decoration: none;
-    display: inline-flex; align-items: center; gap: 10px;
-    box-shadow: 0 10px 25px rgba(34,197,94,.3);
-    transition: .2s;
-  }
-  .btn-wa-main:hover { transform: translateY(-2px); filter: brightness(1.06); }
-
-  /* أزرار ونماذج */
   .btn-google {
     background: #ffffff; color: #0f172a;
     border: none; border-radius: 12px;
@@ -151,26 +138,35 @@
   }
   .input-field:focus { border-color: #ff7a18; box-shadow: 0 0 0 3px rgba(255,122,24,.18); }
 
-  .info-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  .stats-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     gap: 14px; margin-top: 16px;
   }
-  .info-box {
-    background: rgba(0,0,0,.28);
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 14px; padding: 14px;
+  .stat-box {
+    background: rgba(0,0,0,.3);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 16px; padding: 18px;
   }
-  .info-box .lbl { color: #94a3b8; font-size: .78rem; margin-bottom: 4px; }
-  .info-box .val { font-size: 1.05rem; font-weight: 800; color: #fff; word-break: break-all; }
+  .stat-box .lbl { color: #94a3b8; font-size: .82rem; margin-bottom: 4px; }
+  .stat-box .val { font-size: 1.5rem; font-weight: 900; color: #fff; word-break: break-all; }
+  .stat-box.visits .val { color: #ffb37a; }
+  .stat-box.subs .val { color: #10b981; }
 
   .link-box {
-    margin-top: 14px;
+    margin-top: 16px;
     background: rgba(0,0,0,.35);
     border: 1px dashed rgba(255,122,24,.45);
     border-radius: 14px; padding: 14px;
     display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
   }
   .link-text { font-size: .88rem; color: #ffb37a; font-weight: 700; direction: ltr; text-align: left; word-break: break-all; }
+
+  .sub-alert-banner {
+    background: linear-gradient(135deg, rgba(16,185,129,.22), rgba(34,197,94,.14));
+    border: 1px solid rgba(16,185,129,.55);
+    border-radius: 18px; padding: 18px 22px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
 
   .user-pill {
     display: inline-flex; align-items: center; gap: 10px;
@@ -179,20 +175,13 @@
   }
   .user-pill img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
 
-  .ref-banner {
-    background: rgba(255,122,24,.14);
-    border: 1px solid rgba(255,122,24,.4);
-    border-radius: 16px; padding: 16px 20px;
-    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-  }
-
   .toast {
     position: fixed; bottom: 24px; left: 24px; right: 24px;
-    max-width: 400px; margin: 0 auto;
+    max-width: 420px; margin: 0 auto;
     padding: 14px 20px; border-radius: 12px;
     background: #1e293b; color: #f3f4f6;
     box-shadow: 0 20px 50px rgba(0,0,0,.55);
-    z-index: 1000; font-weight: 700; font-size: .9rem;
+    z-index: 1000; font-weight: 700; font-size: .92rem;
     animation: toastIn .35s cubic-bezier(.34,1.56,.64,1);
   }
   @keyframes toastIn { from { opacity:0; transform: translateY(20px);} to { opacity:1; transform: none; } }
@@ -209,56 +198,49 @@
   <div class="container header-inner">
     <div class="logo">
       <div class="logo-icon">🍊</div>
-      <div>fawakihAI<small>واجهة الموظف والعملاء</small></div>
+      <div>fawakihAI<small id="header-sub">بوابة الموظف</small></div>
     </div>
-    <div class="header-actions">
-      <div id="google-user-badge" class="user-pill hidden"></div>
-      <a href="admin.html" class="btn-link">لوحة التحكم ←</a>
-    </div>
+    <div id="google-user-badge" class="user-pill hidden"></div>
   </div>
 </header>
 
 <main class="container">
 
-  <!-- تنبيه دخول العميل عبر رابط ترويجي (مثل تيك توك) -->
-  <div id="referral-banner" class="ref-banner hidden">
-    <div>
-      <strong>🎯 تم الدخول عبر رابط ترويجي</strong>
-      <div id="referral-banner-desc" style="color:#cbd5e1;font-size:.88rem;"></div>
-    </div>
-    <button type="button" id="btn-support-ref" class="btn-wa-main">💬 تواصل مع الدعم الفني الآن</button>
-  </div>
-
-  <!-- قسم الدعم الفني للاشتراك في fawakihAI -->
-  <section class="support-box">
-    <div class="support-text">
-      <h2>الدعم لفني للا شتراك fawakihAI</h2>
-      <p>للاستفسار والاشتراك، تواصل مباشرة مع الدعم الفني عبر واتساب وسجل دخولك وتواصلك تلقائياً في لوحة التحكم.</p>
-      <div class="support-phone" dir="ltr">+90524678123</div>
-    </div>
-    <button type="button" id="btn-support-whatsapp" class="btn-wa-main">
+  <!-- الشاشة الثانية: شاشة العميل عند دخوله عبر الرابط الترويجي الخاص بالموظف -->
+  <section id="client-referral-screen" class="client-screen hidden">
+    <h1>الاشتراك في fawakihAI</h1>
+    <p>لإتمام الاشتراك والتفعيل، تواصل مباشرة مع رقم الواتساب المخصص للاشتراك.</p>
+    <div class="wa-number-pill" dir="ltr">+90524678123</div>
+    <button type="button" id="btn-client-whatsapp" class="btn-wa-sub">
       <span>💬</span>
-      <span>الدعم لفني للا شتراك fawakihAI</span>
+      <span>تواصل عبر واتساب للاشتراك (+90524678123)</span>
     </button>
   </section>
 
-  <!-- 1) تسجيل دخول الموظف عبر بوابة قوقل -->
-  <section class="card" id="google-auth-card">
+  <!-- شاشة الموظف: تسجيل الدخول عبر قوقل -->
+  <section id="employee-auth-card" class="card">
     <div class="card-title">🔐 تسجيل دخول الموظف عبر قوقل</div>
-    <div class="card-sub">مخصص للموظف في شاشة <strong>index.html</strong> لتوثيق حسابه وربط رقمه التسويقي والآيدي الخاص به بقاعدة البيانات.</div>
+    <div class="card-sub">سجل دخولك عبر قوقل لفتح لوحة متابعة رابطك الترويجي، عدد الداخلين، وعدد المشتركين القادمين من طرفك.</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
       <button type="button" id="btn-google-login" class="btn-google">
         <span>G</span>
-        <span>تسجيل الدخول عبر قوقل (للموظف)</span>
+        <span>تسجيل الدخول عبر قوقل</span>
       </button>
-      <button type="button" id="btn-google-logout" class="btn-secondary hidden">تسجيل الخروج من قوقل</button>
+      <button type="button" id="btn-google-logout" class="btn-secondary hidden">تسجيل الخروج</button>
     </div>
   </section>
 
-  <!-- 2) إدخال وحفظ الرقم التسويقي للموظف (مثال: 87) + توليد الآيدي -->
-  <section class="card" id="employee-code-card">
-    <div class="card-title">🏷️ الرقم التسويقي والآيدي الخاص بالموظف</div>
-    <div class="card-sub">عند أول دخول للموظف يدخل رقمه التسويقي (مثال: <strong>87</strong>) ليتم حفظه في ذاكرة المتصفح وفي قاعدة البيانات مع إنشاء <strong>ID</strong> خاص به يظهر في لوحة التحكم.</div>
+  <!-- لوحة تحكم الموظف (تظهر بعد تسجيل الدخول عبر قوقل) -->
+  <section id="employee-dashboard-card" class="card hidden">
+    <div id="sub-notification-banner" class="sub-alert-banner hidden" style="margin-bottom:18px;">
+      <div>
+        <strong>🎉 خبر اشتراك جديد من الإدارة!</strong>
+        <div id="sub-notification-text" style="color:#d1fae5;font-size:.92rem;"></div>
+      </div>
+    </div>
+
+    <div class="card-title">📊 لوحة متابعة المروج</div>
+    <div class="card-sub">أدخل رقمك التسويقي (مثال: <strong>87</strong>) ليتم حفظه في ذاكرة المتصفح وتوليد الآيدي والرابط الخاص بعملائك.</div>
 
     <form id="employee-code-form" class="row-form">
       <input
@@ -272,39 +254,44 @@
         type="text"
         id="employee-name-input"
         class="input-field"
-        placeholder="اسم الموظف / المروج (اختياري)"
+        placeholder="اسم الموظف (اختياري)"
       />
-      <button type="submit" class="btn-primary">حفظ الرقم وإنشاء الآيدي</button>
+      <button type="submit" class="btn-primary">حفظ الرقم وإنشاء الرابط والآيدي</button>
     </form>
 
-    <div id="employee-profile-box" class="hidden">
-      <div class="info-grid">
-        <div class="info-box">
-          <div class="lbl">الرقم التسويقي المحفوظ</div>
-          <div class="val" id="display-promo-code">—</div>
+    <div id="employee-stats-area" class="hidden">
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="lbl">الرقم التسويقي</div>
+          <div class="val" id="emp-promo-code">—</div>
         </div>
-        <div class="info-box">
-          <div class="lbl">آيدي المروج (Marketer ID)</div>
-          <div class="val" id="display-marketer-id">—</div>
+        <div class="stat-box">
+          <div class="lbl">آيدي المروج (ID)</div>
+          <div class="val" id="emp-marketer-id">—</div>
         </div>
-        <div class="info-box">
-          <div class="lbl">حساب قوقل للموظف</div>
-          <div class="val" id="display-google-email">غير مسجل</div>
+        <div class="stat-box visits">
+          <div class="lbl">عدد الأشخاص الداخلين على الرابط</div>
+          <div class="val" id="emp-visits-count">0</div>
         </div>
-        <div class="info-box">
-          <div class="lbl">عدد العملاء القادمين عبر رابطه</div>
-          <div class="val" id="display-client-count">0</div>
+        <div class="stat-box subs">
+          <div class="lbl">عدد المشتركين عبر ترويجك</div>
+          <div class="val" id="emp-subscribers-count">0</div>
         </div>
+      </div>
+
+      <div class="stat-box" style="margin-top:14px;">
+        <div class="lbl">حالة الاشتراك الأخيرة (من الإدارة)</div>
+        <div class="val" id="emp-last-sub-status" style="font-size:1.05rem;">لم يتم تسجيل اشتراك بعد</div>
       </div>
 
       <div class="link-box">
         <div style="flex:1;min-width:220px;">
-          <div style="font-size:.8rem;color:#94a3b8;margin-bottom:4px;">رابطك الترويجي الخاص لعملائك (مثل تيك توك):</div>
+          <div style="font-size:.8rem;color:#94a3b8;margin-bottom:4px;">رابطك الخاص لعملائك:</div>
           <div class="link-text" id="promo-share-link"></div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" id="btn-copy-link" class="btn-secondary">📋 نسخ الرابط</button>
-          <button type="button" id="btn-reset-code" class="btn-secondary">✏️ تغيير الرقم التسويقي</button>
+          <button type="button" id="btn-reset-code" class="btn-secondary">✏️ تغيير الرقم</button>
         </div>
       </div>
     </div>
@@ -317,7 +304,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
-  getDatabase, ref, set, push, update, onValue, runTransaction
+  getDatabase, ref, set, update, onValue, runTransaction
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 import {
   getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
@@ -338,266 +325,267 @@ const db = getDatabase(app);
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
-const SUPPORT_PHONE = "90524678123";
-const STORAGE_CODE_KEY = "fawakihAI_employee_promo_code";
-const STORAGE_ID_KEY = "fawakihAI_employee_marketer_id";
-const STORAGE_NAME_KEY = "fawakihAI_employee_name";
-const STORAGE_GOOGLE_KEY = "fawakihAI_employee_google_user";
+const SUPPORT_WHATSAPP = "90524678123";
+const STORAGE_CODE_KEY = "fawakihAI_emp_code";
+const STORAGE_ID_KEY = "fawakihAI_emp_id";
+const STORAGE_NAME_KEY = "fawakihAI_emp_name";
+const STORAGE_GOOGLE_KEY = "fawakihAI_emp_google";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[c]));
+const sanitizeKey = s => String(s || "").trim().replace(/[.#$[\]/]/g, "_");
+const buildMarketerId = code => `MKT-${sanitizeKey(code) || "EMP"}`;
 
 function toast(msg, type = "success") {
   const t = $("#toast");
   t.textContent = msg;
   t.className = `toast ${type}`;
   clearTimeout(t._tm);
-  t._tm = setTimeout(() => t.classList.add("hidden"), 3500);
+  t._tm = setTimeout(() => t.classList.add("hidden"), 3800);
 }
 
-// قراءة الكود الترويجي القادم في الرابط (مثال: ?ref=87 أو ?promo=87 أو ?code=87)
-const urlParams = new URLSearchParams(window.location.search);
-const incomingPromoCode = (
-  urlParams.get("ref") ||
-  urlParams.get("promo") ||
-  urlParams.get("code") ||
-  ""
-).trim();
-
-let currentGoogleUser = JSON.parse(localStorage.getItem(STORAGE_GOOGLE_KEY) || "null");
-let savedPromoCode = localStorage.getItem(STORAGE_CODE_KEY) || "";
-let savedMarketerId = localStorage.getItem(STORAGE_ID_KEY) || "";
-let savedEmployeeName = localStorage.getItem(STORAGE_NAME_KEY) || "";
-
-function sanitizeKey(str) {
-  return String(str || "").trim().replace(/[.#$[\]/]/g, "_");
+// تنبيه صوتي عند وصول خبر اشتراك جديد من الإدارة
+function playSubscriptionSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const notes = [587.33, 783.99, 1046.5];
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+      gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.14);
+      osc.stop(ctx.currentTime + idx * 0.14 + 0.36);
+    });
+  } catch (_) {}
 }
 
-function buildMarketerId(code) {
-  const clean = sanitizeKey(code) || "EMP";
-  return `MKT-${clean}`;
-}
+// فحص ما إذا كان الدخول عبر رابط عميل مخصص لموظف
+const params = new URLSearchParams(window.location.search);
+const clientPromoCode = (params.get("ref") || params.get("promo") || params.get("code") || "").trim();
+const isClientScreen = Boolean(clientPromoCode);
+
+let googleUser = JSON.parse(localStorage.getItem(STORAGE_GOOGLE_KEY) || "null");
+let promoCode = localStorage.getItem(STORAGE_CODE_KEY) || "";
+let marketerId = localStorage.getItem(STORAGE_ID_KEY) || "";
+let employeeName = localStorage.getItem(STORAGE_NAME_KEY) || "";
+let lastSeenSubAlertId = "";
+let isFirstMarketerSnapshot = true;
 
 function getPromoUrl(code) {
-  const base = window.location.origin + window.location.pathname;
-  return `${base}?ref=${encodeURIComponent(code)}`;
+  return `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(code)}`;
 }
 
-// إذا دخل عميل عبر رابط يحمل كود الموظف (مثلاً من تيك توك)
-async function recordReferralVisitIfNeeded() {
-  if (!incomingPromoCode) return;
-  const banner = $("#referral-banner");
-  const desc = $("#referral-banner-desc");
-  banner.classList.remove("hidden");
-  desc.textContent = `الكود الترويجي المستخدم: ${incomingPromoCode} — عند التواصل مع الدعم الفني سيتم تسجيله في لوحة التحكم.`;
+// تهيئة الشاشة الثانية (شاشة العميل فقط عند وجود كود إحالة في الرابط)
+async function initClientReferralScreen() {
+  $("#header-sub").textContent = "الاشتراك عبر واتساب";
+  $("#client-referral-screen").classList.remove("hidden");
+  $("#employee-auth-card").classList.add("hidden");
+  $("#employee-dashboard-card").classList.add("hidden");
 
-  const visitSessionKey = `fawakihAI_visit_logged_${incomingPromoCode}`;
-  if (!sessionStorage.getItem(visitSessionKey)) {
-    sessionStorage.setItem(visitSessionKey, "1");
-    const safeCode = sanitizeKey(incomingPromoCode);
-    const marketerId = buildMarketerId(safeCode);
+  const safeCode = sanitizeKey(clientPromoCode);
+  const mId = buildMarketerId(safeCode);
+  const sessionKey = `fawakihAI_counted_visit_${safeCode}`;
 
+  if (!sessionStorage.getItem(sessionKey)) {
+    sessionStorage.setItem(sessionKey, "1");
     try {
       await runTransaction(ref(db, `marketers/${safeCode}/clientsCount`), (curr) => (curr || 0) + 1);
       await update(ref(db, `marketers/${safeCode}`), {
-        promoCode: incomingPromoCode,
-        marketerId,
-        lastClientAt: Date.now()
-      });
-      await push(ref(db, "support_contacts"), {
-        eventType: "promo_link_entry",
-        promoCode: incomingPromoCode,
-        marketerId,
-        source: document.referrer || "tiktok_or_direct",
-        userAgent: navigator.userAgent,
-        createdAt: Date.now(),
-        contactedSupport: false
+        promoCode: clientPromoCode,
+        marketerId: mId,
+        lastVisitAt: Date.now()
       });
     } catch (e) {
-      console.error("Error recording visit:", e);
-    }
-  }
-}
-
-// عند ضغط العميل أو المستخدم على زر التواصل مع الدعم الفني عبر واتساب
-async function openSupportAndLog() {
-  const activeCode = incomingPromoCode || savedPromoCode || "بدون_كود";
-  const safeCode = sanitizeKey(activeCode);
-  const marketerId = buildMarketerId(safeCode);
-
-  if (activeCode && activeCode !== "بدون_كود") {
-    try {
-      await runTransaction(ref(db, `marketers/${safeCode}/supportClicksCount`), (curr) => (curr || 0) + 1);
-      await push(ref(db, "support_contacts"), {
-        eventType: "support_whatsapp_click",
-        promoCode: activeCode,
-        marketerId,
-        employeeName: savedEmployeeName || "",
-        employeeEmail: currentGoogleUser?.email || "",
-        source: incomingPromoCode ? "tiktok_promo_link" : "direct_portal",
-        contactedSupport: true,
-        createdAt: Date.now()
-      });
-    } catch (e) {
-      console.error("Error logging support click:", e);
+      console.error(e);
     }
   }
 
-  const msg = encodeURIComponent(
-    `مرحباً، أرغب بالاشتراك في fawakihAI عبر الرقم الترويجي: ${activeCode} (ID: ${marketerId})`
-  );
-  window.open(`https://wa.me/${SUPPORT_PHONE}?text=${msg}`, "_blank", "noopener");
+  $("#btn-client-whatsapp").addEventListener("click", () => {
+    const msg = encodeURIComponent(
+      `مرحباً، أرغب بالاشتراك في fawakihAI عبر رابط المروج (${clientPromoCode} | ${mId})`
+    );
+    window.open(`https://wa.me/${SUPPORT_WHATSAPP}?text=${msg}`, "_blank", "noopener");
+  });
 }
-
-$("#btn-support-whatsapp").addEventListener("click", openSupportAndLog);
-$("#btn-support-ref").addEventListener("click", openSupportAndLog);
 
 // تسجيل دخول الموظف عبر قوقل
 $("#btn-google-login").addEventListener("click", async () => {
   try {
-    const result = await signInWithPopup(auth, googleProvider);
-    const u = result.user;
-    currentGoogleUser = {
+    const res = await signInWithPopup(auth, googleProvider);
+    const u = res.user;
+    googleUser = {
       uid: u.uid,
       name: u.displayName || "موظف",
       email: u.email || "",
       photoURL: u.photoURL || ""
     };
-    localStorage.setItem(STORAGE_GOOGLE_KEY, JSON.stringify(currentGoogleUser));
-    if (!savedEmployeeName && currentGoogleUser.name) {
-      savedEmployeeName = currentGoogleUser.name;
-      localStorage.setItem(STORAGE_NAME_KEY, savedEmployeeName);
-      $("#employee-name-input").value = savedEmployeeName;
+    localStorage.setItem(STORAGE_GOOGLE_KEY, JSON.stringify(googleUser));
+    if (!employeeName && googleUser.name) {
+      employeeName = googleUser.name;
+      localStorage.setItem(STORAGE_NAME_KEY, employeeName);
     }
-    renderGoogleUI();
-    if (savedPromoCode) {
-      await syncEmployeeToDatabase(savedPromoCode, savedMarketerId, savedEmployeeName);
+    refreshEmployeeView();
+    if (promoCode) {
+      await saveMarketerRecord(promoCode, marketerId || buildMarketerId(promoCode), employeeName);
     }
-    toast("✓ تم تسجيل الدخول عبر قوقل بنجاح", "success");
+    toast("✓ تم تسجيل الدخول عبر قوقل", "success");
   } catch (e) {
     console.error(e);
-    toast("تعذر تسجيل الدخول عبر قوقل — تأكد من تفعيل Google Sign-In في Firebase", "error");
+    toast("تعذر تسجيل الدخول عبر قوقل", "error");
   }
 });
 
 $("#btn-google-logout").addEventListener("click", async () => {
-  try {
-    await signOut(auth);
-  } catch (_) {}
-  currentGoogleUser = null;
+  try { await signOut(auth); } catch (_) {}
+  googleUser = null;
   localStorage.removeItem(STORAGE_GOOGLE_KEY);
-  renderGoogleUI();
-  renderEmployeeProfile();
-  toast("تم تسجيل الخروج من قوقل", "success");
+  refreshEmployeeView();
 });
 
 onAuthStateChanged(auth, (u) => {
+  if (isClientScreen) return;
   if (u) {
-    currentGoogleUser = {
+    googleUser = {
       uid: u.uid,
       name: u.displayName || "موظف",
       email: u.email || "",
       photoURL: u.photoURL || ""
     };
-    localStorage.setItem(STORAGE_GOOGLE_KEY, JSON.stringify(currentGoogleUser));
-    renderGoogleUI();
-    renderEmployeeProfile();
+    localStorage.setItem(STORAGE_GOOGLE_KEY, JSON.stringify(googleUser));
+    refreshEmployeeView();
   }
 });
 
-function renderGoogleUI() {
+function refreshEmployeeView() {
+  if (isClientScreen) return;
   const badge = $("#google-user-badge");
   const logoutBtn = $("#btn-google-logout");
-  if (currentGoogleUser && currentGoogleUser.email) {
+  const dashCard = $("#employee-dashboard-card");
+
+  if (googleUser && googleUser.email) {
     badge.classList.remove("hidden");
     logoutBtn.classList.remove("hidden");
+    dashCard.classList.remove("hidden");
     badge.innerHTML = `
-      ${currentGoogleUser.photoURL ? `<img src="${esc(currentGoogleUser.photoURL)}" alt="avatar" />` : "👤"}
-      <span>${esc(currentGoogleUser.name)} (${esc(currentGoogleUser.email)})</span>
+      ${googleUser.photoURL ? `<img src="${esc(googleUser.photoURL)}" alt="avatar" />` : "👤"}
+      <span>${esc(googleUser.name)} (${esc(googleUser.email)})</span>
     `;
+    renderEmployeeCodeArea();
+    if (promoCode) subscribeToMarketer(promoCode);
   } else {
     badge.classList.add("hidden");
     logoutBtn.classList.add("hidden");
+    dashCard.classList.add("hidden");
   }
 }
 
-async function syncEmployeeToDatabase(promoCode, marketerId, employeeName) {
-  const safeCode = sanitizeKey(promoCode);
-  const empRef = ref(db, `marketers/${safeCode}`);
-  await update(empRef, {
-    promoCode: promoCode,
-    marketerId: marketerId,
-    name: employeeName || currentGoogleUser?.name || `مروج ${promoCode}`,
-    googleUid: currentGoogleUser?.uid || "",
-    googleEmail: currentGoogleUser?.email || "",
+async function saveMarketerRecord(code, idVal, nameVal) {
+  const safeCode = sanitizeKey(code);
+  await update(ref(db, `marketers/${safeCode}`), {
+    promoCode: code,
+    marketerId: idVal,
+    name: nameVal || googleUser?.name || `مروج ${code}`,
+    googleUid: googleUser?.uid || "",
+    googleEmail: googleUser?.email || "",
     updatedAt: Date.now()
   });
   await set(ref(db, `marketers/${safeCode}/createdAt`), Date.now()).catch(() => {});
 }
 
-// حفظ الرقم التسويقي للموظف وإنشاء الآيدي
 $("#employee-code-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const code = $("#marketing-code-input").value.trim();
-  const empName = $("#employee-name-input").value.trim();
+  const nameVal = $("#employee-name-input").value.trim();
   if (!code) return;
 
-  const marketerId = buildMarketerId(code);
-  savedPromoCode = code;
-  savedMarketerId = marketerId;
-  if (empName) savedEmployeeName = empName;
+  const idVal = buildMarketerId(code);
+  promoCode = code;
+  marketerId = idVal;
+  if (nameVal) employeeName = nameVal;
 
-  localStorage.setItem(STORAGE_CODE_KEY, savedPromoCode);
-  localStorage.setItem(STORAGE_ID_KEY, savedMarketerId);
-  localStorage.setItem(STORAGE_NAME_KEY, savedEmployeeName);
+  localStorage.setItem(STORAGE_CODE_KEY, promoCode);
+  localStorage.setItem(STORAGE_ID_KEY, marketerId);
+  localStorage.setItem(STORAGE_NAME_KEY, employeeName);
 
   try {
-    await syncEmployeeToDatabase(savedPromoCode, savedMarketerId, savedEmployeeName);
-    renderEmployeeProfile();
-    listenToEmployeeStats(savedPromoCode);
-    toast(`✓ تم حفظ الرقم التسويقي (${code}) والآيدي (${marketerId})`, "success");
+    await saveMarketerRecord(promoCode, marketerId, employeeName);
+    renderEmployeeCodeArea();
+    subscribeToMarketer(promoCode);
+    toast(`✓ تم حفظ الرقم (${promoCode}) والآيدي (${marketerId})`, "success");
   } catch (err) {
     console.error(err);
-    renderEmployeeProfile();
-    toast("تم الحفظ محلياً، تحقق من اتصال قاعدة البيانات", "error");
+    renderEmployeeCodeArea();
+    toast("تم الحفظ محلياً", "error");
   }
 });
 
-let unsubStats = null;
-function listenToEmployeeStats(promoCode) {
-  if (typeof unsubStats === "function") unsubStats();
-  const safeCode = sanitizeKey(promoCode);
-  unsubStats = onValue(ref(db, `marketers/${safeCode}`), (snap) => {
+function renderEmployeeCodeArea() {
+  const statsArea = $("#employee-stats-area");
+  if (!promoCode) {
+    statsArea.classList.add("hidden");
+    return;
+  }
+  statsArea.classList.remove("hidden");
+  $("#marketing-code-input").value = promoCode;
+  $("#employee-name-input").value = employeeName;
+  $("#emp-promo-code").textContent = promoCode;
+  $("#emp-marketer-id").textContent = marketerId || buildMarketerId(promoCode);
+  $("#promo-share-link").textContent = getPromoUrl(promoCode);
+}
+
+let unsubMarketer = null;
+function subscribeToMarketer(code) {
+  if (typeof unsubMarketer === "function") unsubMarketer();
+  isFirstMarketerSnapshot = true;
+  const safeCode = sanitizeKey(code);
+
+  unsubMarketer = onValue(ref(db, `marketers/${safeCode}`), (snap) => {
     const data = snap.val() || {};
-    $("#display-client-count").textContent = data.clientsCount || 0;
+    const visits = data.clientsCount || 0;
+    const subs = data.subscribersCount || 0;
+
+    $("#emp-visits-count").textContent = visits;
+    $("#emp-subscribers-count").textContent = subs;
+
+    if (subs > 0) {
+      $("#emp-last-sub-status").textContent = `تم اشتراك (${subs}) عميل عبر ترويجك (تأكيد الإدارة)`;
+    } else {
+      $("#emp-last-sub-status").textContent = "لم يتم تأكيد اشتراك من الإدارة بعد";
+    }
+
+    const alertInfo = data.lastSubscriptionAlert;
+    if (alertInfo && alertInfo.alertId && alertInfo.alertId !== lastSeenSubAlertId) {
+      lastSeenSubAlertId = alertInfo.alertId;
+      $("#sub-notification-banner").classList.remove("hidden");
+      $("#sub-notification-text").textContent =
+        alertInfo.message || `هناك شخص اشترك عبر رقمك الترويجي (${code})!`;
+
+      if (!isFirstMarketerSnapshot) {
+        playSubscriptionSound();
+        toast("🔔 هناك شخص اشترك عبر رابطك الترويجي!", "success");
+      }
+    }
+    isFirstMarketerSnapshot = false;
   });
 }
 
-function renderEmployeeProfile() {
-  const box = $("#employee-profile-box");
-  if (!savedPromoCode) {
-    box.classList.add("hidden");
-    return;
-  }
-  box.classList.remove("hidden");
-  $("#marketing-code-input").value = savedPromoCode;
-  $("#employee-name-input").value = savedEmployeeName;
-  $("#display-promo-code").textContent = savedPromoCode;
-  $("#display-marketer-id").textContent = savedMarketerId || buildMarketerId(savedPromoCode);
-  $("#display-google-email").textContent = currentGoogleUser?.email || "غير مسجل عبر قوقل";
-  $("#promo-share-link").textContent = getPromoUrl(savedPromoCode);
-}
-
 $("#btn-copy-link").addEventListener("click", async () => {
-  const link = $("#promo-share-link").textContent.trim();
-  if (!link) return;
+  const txt = $("#promo-share-link").textContent.trim();
+  if (!txt) return;
   try {
-    await navigator.clipboard.writeText(link);
-    toast("✓ تم نسخ الرابط الترويجي بنجاح", "success");
+    await navigator.clipboard.writeText(txt);
+    toast("✓ تم نسخ الرابط الخاص بعملائك", "success");
   } catch (_) {
-    toast("انسخ الرابط يدوياً من الحقل", "error");
+    toast("انسخ الرابط من الحقل", "error");
   }
 });
 
@@ -606,13 +594,11 @@ $("#btn-reset-code").addEventListener("click", () => {
   $("#marketing-code-input").select();
 });
 
-// تهيئة الصفحة عند التحميل
-renderGoogleUI();
-renderEmployeeProfile();
-if (savedPromoCode) {
-  listenToEmployeeStats(savedPromoCode);
+if (isClientScreen) {
+  initClientReferralScreen();
+} else {
+  refreshEmployeeView();
 }
-recordReferralVisitIfNeeded();
 </script>
 </body>
 </html>
